@@ -610,7 +610,7 @@ let decompose_annotate (tac : glob_tactic_expr) (r : glob_tactic_expr option -> 
             let pat = Genarg.out_gen (Genarg.glbwit (Genarg.wit_list Tacarg.wit_simple_intropattern)) pat in
             let pat = match pat with
               (* This seems to be some bizarre syntactical special case *)
-              | [CAst.{v=Tactypes.IntroAction (Tactypes.IntroInjection pat); loc}] -> pat
+              | [CAst.{v=Tactypes.IntroAction (Tactypes.IntroInjection pat); loc; _}] -> pat
               | _ -> pat in
             let pat, i, cont = expand_intro_patterns loc false 0 pat in
             let pat = Genarg.in_gen (Genarg.glbwit (Genarg.wit_list Tacarg.wit_simple_intropattern)) pat in
@@ -635,7 +635,7 @@ let decompose_annotate (tac : glob_tactic_expr) (r : glob_tactic_expr option -> 
             mkatom loc (TacIntroPattern (false, [CAst.make (Tactypes.IntroNaming Namegen.IntroAnonymous)]))
           | _ -> default ()
         with Not_found -> default ()
-  and annotate CAst.{v=tac; loc} =
+  and annotate CAst.{v=tac; loc; _} =
     annotate_r loc tac  
   in annotate tac
 

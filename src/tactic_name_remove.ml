@@ -11,7 +11,7 @@ let no_nested_patterns (ps : _ intro_pattern_expr CAst.t list) =
 
 let tactic_name_remove (t : glob_tactic_expr) : glob_tactic_expr = match t.v with
   | TacAtom a -> CAst.make @@ TacAtom (match a with
-      | TacIntroPattern (flg, [CAst.{v=IntroNaming _; loc}]) ->
+      | TacIntroPattern (flg, [CAst.{v=IntroNaming _; loc; _}]) ->
         TacIntroPattern (flg, [CAst.make ?loc (IntroNaming Namegen.IntroAnonymous)])
       | TacInductionDestruct (rflg, eflg, (cls, None)) ->
         let cls = List.map (fun (c, (eqn, asc), inc) ->

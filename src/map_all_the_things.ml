@@ -367,9 +367,9 @@ module MakeMapper (M: MapDef) = struct
       (* CLocalPattern (CAst.map (fun (ca, c) -> cases_pattern_expr_id_map f ca, c) pat) *)
       CLocalPattern (cases_pattern_expr_id_map f pat)
 
-  let mcast m f CAst.{loc; v} =
+  let mcast m f CAst.{loc; v; _} =
     m.cast (let+ v = f v in CAst.make ?loc v)
-  let mdast m f CAst.{loc; v} =
+  let mdast m f CAst.{loc; v; _} =
     m.cast (let+ v = f (DAst.get_thunk v) in
             DAst.make ?loc v)
   let located_map m f (l, x) =
@@ -911,7 +911,7 @@ module MakeMapper (M: MapDef) = struct
       and+ c2 = constr_expr_map m r c2 in
       CPatCast (c1, c2), bndrs
   and cases_pattern_expr_map m r c =
-    let+ CAst.{loc; v=(c,bndrs)} = mcast m (cases_pattern_expr_r_map m r) c in
+    let+ CAst.{loc; v=(c,bndrs); _} = mcast m (cases_pattern_expr_r_map m r) c in
     CAst.make ?loc c, bndrs
   and kinded_cases_pattern_expr_map m r (c, bk) =
     let+ c,bndrs = cases_pattern_expr_map m r c in

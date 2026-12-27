@@ -5,7 +5,7 @@ open Tacexpr
 module Helpers (M : MapDef) = struct
   open M
 
-  let cast_map f CAst.{loc; v} =
+  let cast_map f CAst.{loc; v; _} =
     let+ v = f v in CAst.make ?loc v
 
   (* Maps only bare kernames, not GlobRef.t, Constant.t or MutInd.t *)
